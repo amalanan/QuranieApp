@@ -12,13 +12,18 @@ import 'features/settings/settings_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
-  ref.listen(settingsProvider.select((s) => s.onboardingDone), (_, __) => refresh.value++);
+  ref.listen(
+      settingsProvider.select((s) => s.onboardingDone), (_, __) =>
+  refresh
+      .value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
     refreshListenable: refresh,
     redirect: (_, state) {
-      final done = ref.read(settingsProvider).onboardingDone;
+      final done = ref
+          .read(settingsProvider)
+          .onboardingDone;
       final atOnboarding = state.matchedLocation == '/onboarding';
       if (!done && !atOnboarding) return '/onboarding';
       if (done && atOnboarding) return '/';
@@ -26,16 +31,20 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
-      GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
+      GoRoute(
+          path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
-      GoRoute(path: '/review/ayahs', builder: (_, __) => const AyahReviewScreen()),
-      GoRoute(path: '/review/vocab', builder: (_, __) => const VocabReviewScreen()),
+      GoRoute(
+          path: '/review/ayahs', builder: (_, __) => const AyahReviewScreen()),
+      GoRoute(
+          path: '/review/vocab', builder: (_, __) => const VocabReviewScreen()),
       GoRoute(
         path: '/ayah/:s/:a',
-        builder: (_, st) => AyahScreen(
-          surah: int.parse(st.pathParameters['s']!),
-          ayah: int.parse(st.pathParameters['a']!),
-        ),
+        builder: (_, st) =>
+            AyahScreen(
+              surah: int.parse(st.pathParameters['s']!),
+              ayah: int.parse(st.pathParameters['a']!),
+            ),
       ),
     ],
   );
